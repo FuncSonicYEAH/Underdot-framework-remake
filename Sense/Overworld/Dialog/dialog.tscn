@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cqbolxd57kdm6"]
+
+[ext_resource type="Script" uid="uid://dnp0nxgwb3rdg" path="res://control.gd" id="1_vktsm"]
+[ext_resource type="Texture2D" uid="uid://b5y3ouj43l75u" path="res://Sprites/ui/Panel_light.png" id="2_01217"]
+[ext_resource type="FontVariation" uid="uid://ctblywm7558o3" path="res://Fonts/DTM-Spacing/DTM-Normal.tres" id="3_k4hcf"]
+[ext_resource type="Script" uid="uid://cs81607e7qgc2" path="res://System/class/TypewriterBase.gd" id="4_sus86"]
+
+[node name="Dialog" type="Control" unique_id=1069515392 node_paths=PackedStringArray("typer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vktsm")
+typer = NodePath("TyperWriter")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=553959285]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -299.5
+offset_top = -162.0
+offset_right = 299.5
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_01217")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="TyperWriter" type="RichTextLabel" parent="." unique_id=404642437]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 343.0
+offset_right = 601.0
+offset_bottom = 468.0
+theme_override_fonts/normal_font = ExtResource("3_k4hcf")
+theme_override_font_sizes/normal_font_size = 27
+script = ExtResource("4_sus86")
+metadata/_custom_type_script = "uid://cs81607e7qgc2"
+
+[connection signal="typing_end" from="TyperWriter" to="." method="_on_typer_writer_typing_end"]
